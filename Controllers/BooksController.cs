@@ -22,7 +22,9 @@ namespace Moldovan_Paula_Lab2.Controllers
         // GET: Books
         public async Task<IActionResult> Index()
         {
-            var Moldovan_Paula_Lab2Context = _context.Book.Include(b => b.Genre);
+            var Moldovan_Paula_Lab2Context = _context.Book
+                .Include(b => b.Genre)
+                .Include(b => b.Author);
             return View(await Moldovan_Paula_Lab2Context.ToListAsync());
         }
 
@@ -36,6 +38,7 @@ namespace Moldovan_Paula_Lab2.Controllers
 
             var book = await _context.Book
                 .Include(b => b.Genre)
+                .Include(b => b.Author)
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (book == null)
@@ -50,6 +53,9 @@ namespace Moldovan_Paula_Lab2.Controllers
         public IActionResult Create()
         {
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name");
+            ViewData["AuthorID"] = new SelectList(
+                _context.Author.Select(a => new { a.ID, FullName = a.FirstName + " " + a.LastName }), "ID", "FullName"
+            );
             return View();
         }
 
@@ -67,6 +73,7 @@ namespace Moldovan_Paula_Lab2.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(_context.Author.Select(a => new { a.ID, FullName = a.FirstName + " " + a.LastName }), "ID", "FullName", book?.AuthorID);
             return View(book);
         }
 
@@ -80,6 +87,7 @@ namespace Moldovan_Paula_Lab2.Controllers
 
             var book = await _context.Book
                 .Include(b=>b.Genre)
+                .Include(b=>b.Author)
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (book == null)
@@ -87,6 +95,9 @@ namespace Moldovan_Paula_Lab2.Controllers
                 return NotFound();
             }
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name", book.GenreID);
+            ViewData["AuthorID"] = new SelectList(
+                _context.Author.Select(a => new { a.ID, FullName = a.FirstName + " " + a.LastName }), "ID", "FullName", book?.AuthorID
+            );
             return View(book);
         }
 

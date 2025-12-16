@@ -14,18 +14,28 @@ namespace Moldovan_Paula_Lab2.Data
                     return;   // BD a fost creata anterior 
                 }
 
+                var authors = new[] {
+                    new Author { FirstName = "Mihail", LastName = "Sadoveanu" },
+                    new Author { FirstName = "George", LastName = "Calinescu" },
+                    new Author { FirstName = "Mircea", LastName = "Eliade" }
+                };
+                context.Author.AddRange(authors);
+                context.SaveChanges();
+
+                var genres = new[] { 
+                    new Genre { Name = "Roman" }, 
+                    new Genre { Name = "Nuvelă" }, 
+                    new Genre { Name = "Poezie" } 
+                }; 
+                context.Genre.AddRange(genres); 
+                context.SaveChanges();
+
                 context.Book.AddRange(
-                    new Book{Title = "Baltagul", Author = "Mihail Sadoveanu", Price = Decimal.Parse("22")}, 
-                    new Book{Title = "Enigma Otiliei", Author = "George Calinescu",Price = Decimal.Parse("18")}, 
-                    new Book{Title = "Maytrei", Author = "Mircea Eliade",Price = Decimal.Parse("27")} 
+                    new Book{Title = "Baltagul", AuthorID = authors[0].ID, Price = Decimal.Parse("22"), GenreID = genres[0].ID }, 
+                    new Book{Title = "Enigma Otiliei", AuthorID = authors[1].ID, Price = Decimal.Parse("18"), GenreID = genres[0].ID }, 
+                    new Book{Title = "Maytrei", AuthorID = authors[2].ID, Price = Decimal.Parse("27"), GenreID = genres[0].ID } 
                 );
-
-                context.Genre.AddRange(
-                    new Genre { Name = "Roman" },
-                    new Genre { Name = "Nuvela" },
-                    new Genre { Name = "Poezie" }
-                );
-
+                   
                 context.Customer.AddRange(
                     new Customer{
                         Name = "Popescu Marcela",
