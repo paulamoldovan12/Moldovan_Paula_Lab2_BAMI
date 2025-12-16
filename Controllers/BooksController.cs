@@ -22,8 +22,8 @@ namespace Moldovan_Paula_Lab2.Controllers
         // GET: Books
         public async Task<IActionResult> Index()
         {
-            var moldovan_Paula_Lab2Context = _context.Book.Include(b => b.Genre);
-            return View(await moldovan_Paula_Lab2Context.ToListAsync());
+            var Moldovan_Paula_Lab2Context = _context.Book.Include(b => b.Genre);
+            return View(await Moldovan_Paula_Lab2Context.ToListAsync());
         }
 
         // GET: Books/Details/5
@@ -37,6 +37,7 @@ namespace Moldovan_Paula_Lab2.Controllers
             var book = await _context.Book
                 .Include(b => b.Genre)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (book == null)
             {
                 return NotFound();
@@ -77,12 +78,15 @@ namespace Moldovan_Paula_Lab2.Controllers
                 return NotFound();
             }
 
-            var book = await _context.Book.FindAsync(id);
+            var book = await _context.Book
+                .Include(b=>b.Genre)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
             if (book == null)
             {
                 return NotFound();
             }
-            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "ID", book.GenreID);
+            ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name", book.GenreID);
             return View(book);
         }
 
