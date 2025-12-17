@@ -34,6 +34,8 @@ namespace Moldovan_Paula_Lab2.Controllers
             }
 
             var author = await _context.Author
+                .Include(a => a.Books) 
+                .AsNoTracking() 
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (author == null)
             {

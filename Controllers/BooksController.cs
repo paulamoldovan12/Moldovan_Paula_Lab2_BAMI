@@ -24,6 +24,7 @@ namespace Moldovan_Paula_Lab2.Controllers
         {
             ViewData["TitleSortParm"] = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
             ViewData["PriceSortParm"] = sortOrder == "Price" ? "price_desc" : "Price";
+            ViewData["AuthorSortParm"] = sortOrder == "Author" ? "author_desc" : "Author";
             ViewData["CurrentFilter"] = searchString;
             var books = from b in _context.Book
                         join a in _context.Author on b.AuthorID equals a.ID
@@ -38,22 +39,29 @@ namespace Moldovan_Paula_Lab2.Controllers
             {
                 books = books.Where(s => s.Title.Contains(searchString));
             }
+            var bookList = await books.AsNoTracking().ToListAsync();
             switch (sortOrder)
             {
                 case "title_desc":
-                    books = books.OrderByDescending(b => b.Title);
+                    bookList = bookList.OrderByDescending(b => b.Title).ToList();
                     break;
                 case "Price":
-                    books = books.OrderBy(b => b.Price);
+                    bookList = bookList.OrderBy(b => b.Price).ToList();
                     break;
                 case "price_desc":
-                    books = books.OrderByDescending(b => b.Price);
+                    bookList = bookList.OrderByDescending(b => b.Price).ToList();
+                    break;
+                case "Author": 
+                    bookList = bookList.OrderBy(b => b.FullName).ToList(); 
+                    break;
+                case "author_desc": 
+                    bookList = bookList.OrderByDescending(b => b.FullName).ToList(); 
                     break;
                 default:
-                    books = books.OrderBy(b => b.Title);
+                    bookList = bookList.OrderBy(b => b.Title).ToList();
                     break;
             }
-            return View(await books.AsNoTracking().ToListAsync());
+            return View(bookList);
         }
 
         // GET: Books/Details/5
